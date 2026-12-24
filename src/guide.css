@@ -1,0 +1,264 @@
+.guide-layout {
+  --guide-menu-top: 76px;
+  --guide-anchor: 106px;
+  display: grid;
+  grid-template-columns: minmax(186px, 1fr) minmax(0, 3.28fr) minmax(172px, .94fr);
+  column-gap: clamp(28px, 3.75vw, 48px);
+  align-items: start;
+  color: var(--ink);
+  padding-block: 48px 86px;
+}
+.guide-layout svg { flex-shrink: 0; stroke-width: 1.8 }
+.guide-compact { display: none }
+.guide-index, .guide-outline {
+  position: sticky;
+  top: var(--guide-anchor);
+  max-height: calc(100dvh - var(--guide-anchor) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.guide-list { display: grid; gap: 24px }
+.guide-list h2, .guide-outline h2 {
+  margin: 0 0 9px;
+  font-size: 13px;
+  font-weight: 610;
+  line-height: 1.55;
+  letter-spacing: -.01em;
+}
+.guide-list h2 { padding-inline: 10px }
+.guide-list a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 7px;
+  margin: 2px 0;
+  padding: 9px 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -.014em;
+}
+.guide-list a:hover { color: var(--ink); background: var(--soft) }
+.guide-list a[data-current=true] { color: var(--accent); background: var(--tint); font-weight: 560 }
+.guide-outline h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px }
+.guide-sections a {
+  display: block;
+  border-left: 2px solid var(--line);
+  padding: 6px 0 6px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: -.008em;
+}
+.guide-sections a:hover { color: var(--ink) }
+.guide-sections a[aria-current=location] {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 540;
+}
+
+.guide-article { min-width: 0; overflow-wrap: anywhere }
+.guide-intro { padding: 0 0 29px; border-bottom: 1px solid var(--line) }
+.guide-intro div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 530;
+  line-height: 1.55;
+}
+.guide-intro div a, .guide-intro svg { color: var(--muted) }
+.guide-intro div a:hover { color: var(--accent) }
+.guide-intro h1 {
+  margin: 15px 0 12px;
+  font-size: clamp(36px, 3.25vw, 46px);
+  font-weight: 650;
+  letter-spacing: -.05em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.guide-intro p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+  letter-spacing: -.014em;
+  margin: 0;
+}
+.guide-prose {
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: -.008em;
+  color: color-mix(in srgb, var(--ink) 86%, var(--bg));
+}
+.guide-prose h2, .guide-prose h3 {
+  position: relative;
+  color: var(--ink);
+  margin: 45px 0 16px;
+  font-size: 25px;
+  font-weight: 620;
+  line-height: 1.3;
+  letter-spacing: -.034em;
+  /* The root scrolling element already reserves 100px above anchors. */
+  scroll-margin-top: calc(var(--guide-anchor) - 100px);
+  text-wrap: balance;
+}
+.guide-prose h2:first-child { margin-top: 30px }
+.guide-prose h3 { font-size: 20px; margin-top: 32px }
+.guide-prose :is(h2, h3) a { color: inherit; text-decoration: none }
+.guide-prose :is(h2, h3) a::before {
+  content: '#';
+  position: absolute;
+  inset-inline-end: 100%;
+  padding-right: .28em;
+  color: var(--accent);
+  opacity: 0;
+  font-weight: 450;
+}
+.guide-prose :is(h2, h3) a:is(:hover, :focus-visible)::before { opacity: 1 }
+.guide-prose p { margin: 16px 0 }
+.guide-prose strong { color: var(--ink); font-weight: 620 }
+.guide-prose :where(p, li, td) a {
+  color: var(--accent);
+  font-weight: 490;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+}
+.guide-prose :where(p, li, td) a:hover { text-decoration-color: currentColor }
+.guide-prose ul, .guide-prose ol { padding-left: 1.45em; margin: 18px 0; list-style: disc }
+.guide-prose ol { list-style-type: decimal }
+.guide-prose li { padding-left: .25em; margin-block: 8px }
+.guide-prose li::marker { font-weight: 550; color: var(--accent) }
+.guide-prose blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 22px 0;
+  padding: 14px 18px;
+  background: var(--tint);
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+}
+.guide-prose blockquote p { margin: 0 }
+.guide-prose :not(pre) > code {
+  font-family: var(--mono);
+  font-size: .86em;
+  letter-spacing: -.02em;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: .09em .27em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.guide-prose .snippet { margin-block: 20px 24px; overflow-wrap: normal; letter-spacing: normal }
+.guide-prose pre { max-width: 100%; overflow-x: auto }
+.guide-prose .table-wrap {
+  margin: 22px 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.guide-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.58;
+}
+.guide-prose th, .guide-prose td { padding: 12px 15px; vertical-align: top; text-align: left }
+.guide-prose th { color: var(--ink); background: var(--soft); font-weight: 590 }
+.guide-prose td { border-top: 1px solid var(--line) }
+.guide-prose td:first-child { color: var(--ink); white-space: nowrap }
+.guide-prose td:last-child { min-width: 14em }
+.guide-prose td code { font-size: .9em }
+
+.guide-pager {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.guide-pager a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -.02em;
+  line-height: 1.45;
+}
+.guide-pager a[rel=next] { grid-column: 2; justify-content: end; text-align: right }
+.guide-pager a:hover { background: var(--tint); color: var(--accent); border-color: var(--accent) }
+.guide-pager small { display: block; color: var(--muted); font-size: 12px; font-weight: 450; letter-spacing: 0; margin-bottom: 2px }
+.guide-pager svg { color: var(--accent) }
+
+@media (max-width: 1100px) {
+  .guide-list a { font-size: 13px; padding-inline: 8px; gap: 7px }
+}
+@media (max-width: 1000px) {
+  .guide-layout { display: block; max-width: 734px; padding-block: 0 60px; --guide-anchor: 148px }
+  .guide-index, .guide-outline { display: none }
+  .guide-intro { padding-top: 30px }
+  .guide-compact {
+    display: flex;
+    justify-content: space-between;
+    position: sticky;
+    top: var(--guide-menu-top);
+    z-index: 5;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .guide-compact summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 50px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 530;
+  }
+  .guide-compact summary::-webkit-details-marker { display: none }
+  .guide-compact details[open] summary { color: var(--accent) }
+  .guide-compact details[open] summary svg:last-child { transform: rotate(180deg) }
+  .guide-compact nav {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 18px 35px -12px rgb(0 0 0 / .14);
+    padding: 15px;
+    max-height: calc(100dvh - var(--guide-anchor));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .guide-list { gap: 16px }
+  .guide-list h2 { margin-bottom: 4px }
+  .guide-list a, .guide-sections a { font-size: 15px; padding: 11px 10px; min-height: 44px }
+}
+@media (max-width: 800px) {
+  .guide-layout { --guide-menu-top: 64px; --guide-anchor: 134px }
+  .guide-intro h1 { font-size: 34px }
+  .guide-intro p { font-size: 17px }
+  .guide-prose { font-size: 15.5px }
+  .guide-prose h2 { margin-top: 36px; font-size: 23px }
+  .guide-prose :is(h2, h3) a::before { display: none }
+  .guide-prose td, .guide-prose th { padding: 10px 12px }
+  .guide-prose td:first-child { white-space: normal; min-width: 8em }
+  .guide-prose td:last-child { min-width: 11em }
+  .guide-pager { gap: 10px; margin-top: 36px }
+  .guide-pager a { padding: 12px; gap: 8px; font-size: 14px }
+}
+@media (max-width: 480px) {
+  .guide-pager { grid-template-columns: 1fr }
+  .guide-pager a[rel=next] { grid-column: 1 }
+}

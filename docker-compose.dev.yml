@@ -1,0 +1,23 @@
+services:
+  web:
+    build:
+      target: workspace
+    restart: "no"
+    command:
+      - sh
+      - -ec
+      - |
+        pnpm install --frozen-lockfile
+        exec pnpm dev --host 0.0.0.0 --port 3000 --strictPort
+    environment:
+      CHOKIDAR_USEPOLLING: ${CHOKIDAR_USEPOLLING:-false}
+    volumes:
+      - .:/app
+      - web-modules:/app/node_modules
+      - pnpm-store:/root/.local/share/pnpm/store
+    healthcheck:
+      start_period: 90s
+
+volumes:
+  web-modules:
+  pnpm-store:

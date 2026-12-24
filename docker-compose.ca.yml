@@ -1,0 +1,9 @@
+# Optional for local builds where a trusted proxy signs npm registry traffic.
+services:
+  web:
+    build:
+      secrets: [npm_ca]
+
+secrets:
+  npm_ca:
+    file: ${ROOMFRAME_WEB_CA_FILE:?Set the path to your trusted public CA certificate in PEM format}

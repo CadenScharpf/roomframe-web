@@ -1,0 +1,16 @@
+node_modules/
+.output/
+.tanstack/
+.vite/
+.nitro/
+.deploy/
+.pnpm-store/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+!.env.production.example
+src/content.generated.json
+*.log
+*.tsbuildinfo

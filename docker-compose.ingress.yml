@@ -1,0 +1,12 @@
+services:
+  gateway:
+    ports: !reset []
+    networks:
+      ingress:
+        aliases:
+          - ${ROOMFRAME_WEB_INGRESS_ALIAS:-roomframe-web-gateway}
+
+networks:
+  ingress:
+    external: true
+    name: ${INGRESS_NETWORK:-homelab-ingress}

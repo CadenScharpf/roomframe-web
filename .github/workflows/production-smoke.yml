@@ -1,0 +1,58 @@
+name: Production smoke test
+
+on:
+  push:
+    branches-ignore: [production]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: roomframe-web-ci
+      ROOMFRAME_WEB_PORT: "18430"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Verify the site
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm test
+      - name: Check Compose isolation without connecting to HomeLab
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml config --quiet
+          docker compose --env-file .env.production.example -f docker-compose.yml -f docker-compose.ingress.yml config --format json |
+            jq -e '
+              ([.services[].ports[]?] | length == 0) and
+              (.services.web.networks | keys == ["appnet"]) and
+              (.services.gateway.networks.ingress.aliases == ["roomframe-web-gateway"]) and
+              .networks.ingress.external'
+      - name: Build and start the local production stack
+        run: bash build.prod.sh
+      - name: Verify nginx, SSR and published downloads
+        run: bash scripts/smoke-production.sh
+      - name: Print logs after a failed check
+        if: failure()
+        run: docker compose logs --no-color --tail 100
+      - name: Remove the CI stack
+        if: always()
+        run: docker compose down
+
+  promote:
+    needs: smoke
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: CadenScharpf/monorepo-example-project/.github/workflows/promote-production.yml@3f286efa68bff989d0b0a88afb4e6a57b8d4fc45
+    with:
+      tested_sha: ${{ github.sha }}

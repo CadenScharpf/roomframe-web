@@ -1,0 +1,16 @@
+{
+  "name": "Roomframe Web",
+  "dockerComposeFile": ["../docker-compose.yml", "../docker-compose.dev.yml"],
+  "service": "web",
+  "runServices": ["web", "gateway"],
+  "workspaceFolder": "/app",
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose",
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode", "bradlc.vscode-tailwindcss"],
+      "settings": { "typescript.tsdk": "node_modules/typescript/lib" }
+    }
+  }
+}
